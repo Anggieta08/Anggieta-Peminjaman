@@ -14,7 +14,7 @@ $kategori = mysqli_query($conn, "SELECT * FROM kategori");
 // proses simpan
 if (isset($_POST['simpan'])) {
 
-    $id = $_POST['id'];
+    $id = uniqid();
     $kat = $_POST['kategori'];
     $nama = $_POST['nama'];
     $spesifikasi = $_POST['spesifikasi'];
@@ -123,7 +123,6 @@ if (isset($_POST['simpan'])) {
 <body>
 
 <div class="content">
-
     <h2>Data Alat</h2>
     <a href="dashboard.php">⬅ Kembali</a>
 
@@ -132,10 +131,6 @@ if (isset($_POST['simpan'])) {
         <h3>Tambah Alat</h3>
 
         <form method="POST">
-
-            <label>ID Alat</label>
-            <input name="id" required>
-
             <label>Kategori</label>
             <select name="kategori" required>
                 <?php 

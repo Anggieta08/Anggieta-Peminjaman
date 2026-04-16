@@ -1,3 +1,15 @@
+<?php
+session_start();
+if(isset($_SESSION)) {
+    if ($_SESSION['role'] === 'admin') {
+        header('location: ../admin/dashboard.php');
+    } elseif ($_SESSION['role'] === 'peminjam') {
+        header('location: ../peminjam/dashboard.php');
+    } else {
+        header('location: ../petugas/dashboard.php');
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>

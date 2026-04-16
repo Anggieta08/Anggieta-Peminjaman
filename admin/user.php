@@ -107,15 +107,15 @@ $data = mysqli_query($conn, "SELECT * FROM user");
 
     <table>
         <tr>
-            <th>ID</th>
+            <th>No</th>
             <th>Username</th>
             <th>Role</th>
             <th>Aksi</th>
         </tr>
 
-        <?php while($d = mysqli_fetch_assoc($data)) { ?>
+        <?php foreach ($data as $key => $d) : ?>
         <tr>
-            <td><?= $d['id_user'] ?></td>
+            <td><?= $key + 1 ?></td>
             <td><?= $d['username'] ?></td>
             <td><?= $d['role'] ?></td>
             <td class="action">
@@ -129,7 +129,7 @@ $data = mysqli_query($conn, "SELECT * FROM user");
 
             </td>
         </tr>
-        <?php } ?>
+        <?php endforeach; ?>
 
     </table>
 

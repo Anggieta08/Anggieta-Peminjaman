@@ -9,9 +9,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 }
 
 if (isset($_POST['submit'])) {
-
+    $id = uniqid();
     mysqli_query($conn, "INSERT INTO user VALUES (
-        '$_POST[id_user]',
+        '$id',
         '$_POST[username]',
         '$_POST[pass]',
         '$_POST[role]',
@@ -107,9 +107,8 @@ if (isset($_POST['submit'])) {
     <h2>Tambah User</h2>
 
     <form method="POST">
-
-        <label>ID User</label>
-        <input name="id_user" required>
+        <label>Nama Lengkap</label>
+        <input name="nama">
 
         <label>Username</label>
         <input name="username" required>
@@ -123,9 +122,6 @@ if (isset($_POST['submit'])) {
             <option value="petugas">Petugas</option>
             <option value="peminjam">Peminjam</option>
         </select>
-
-        <label>Nama Lengkap</label>
-        <input name="nama">
 
         <label>Identitas</label>
         <input name="identitas">
